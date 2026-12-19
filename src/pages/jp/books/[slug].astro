@@ -1,0 +1,54 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import StoryFeedback from '../../../components/StoryFeedback.astro';
+import { books } from '../../../data/books';
+export function getStaticPaths() {
+  return books.map((b) => ({ params: { slug: b.slug }, props: { book: b } }));
+}
+const { book } = Astro.props;
+const full = book.subtitle ? `${book.title}　${book.subtitle}` : book.title;
+---
+
+<Layout title={`${full} | 国東界隈`} description={book.intro}>
+  <main>
+    <p class="back"><a href="/jp/read/#books">◀ 国東界隈を読む</a></p>
+    <div class="book">
+      <img src={book.cover} alt={`${full}の表紙`} />
+      <div>
+        <p class="series">{book.series}</p>
+        <h2>{book.title}</h2>
+        {book.subtitle && <p class="sub">{book.subtitle}</p>}
+        <p class="author">{book.author}　著</p>
+        <p class="status">{book.status}</p>
+        {(book.amazon || book.kindle)
+          ? <p class="buys">
+              {book.amazon && <a class="buy" href={book.amazon}>紙の本（Amazon）</a>}
+              {book.kindle && <a class="buy" href={book.kindle}>Kindle 版（Amazon）</a>}
+            </p>
+          : <p class="pending">Amazon のページは準備中です。</p>}
+      </div>
+    </div>
+
+    <blockquote class="lead">
+      {book.lead.map((l) => <p>{l}</p>)}
+    </blockquote>
+    {book.about.map((p) => <p>{p}</p>)}
+
+    <h3>感想・お気づきの点</h3>
+    <p>読んでくださった方の感想を、ひとことでもお待ちしています。誤りのご指摘も、次の版で直すためにありがたく受け取ります。下の「ご意見・ご感想を送る」を開いてお書きください。管理人に直接届きます。</p>
+    <StoryFeedback pageTitle={`書籍: ${full}`} />
+  </main>
+</Layout>
+
+<style>
+  .back { font-size: 0.9em; }
+  .book { display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; }
+  .book img { flex-shrink: 0; width: 200px; height: auto; box-shadow: 0 1px 6px rgba(0,0,0,.3); }
+  .book h2 { margin: 0.2rem 0; }
+  .series, .sub, .author, .status { margin: 0.15rem 0; }
+  .lead { font-family: serif; margin: 1.5rem 0; }
+  .lead p { margin: 0.2rem 0; }
+  .buys { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .buy { display: inline-block; padding: 0.4rem 1rem; border: 1px solid currentColor; border-radius: 4px; }
+  .pending { font-size: 0.9em; }
+</style>

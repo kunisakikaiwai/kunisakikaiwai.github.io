@@ -27,7 +27,7 @@ const { post, prevPost, nextPost } = Astro.props;
 const Content = post.default;
 ---
 
-<Layout title={post.frontmatter.title}>
+<Layout title={`${post.frontmatter.title} | 国東界隈 千三百年のものがたり`}>
   <main>
     <nav class="post-nav">
       <div>{prevPost && <a href={`/jp/story/${prevPost.frontmatter.slug}/`}>◀ 前へ</a>}</div>
@@ -35,14 +35,14 @@ const Content = post.default;
       <div>{nextPost && <a href={`/jp/story/${nextPost.frontmatter.slug}/`}>次へ ▶</a>}</div>
     </nav>
 
-    <p class="series-line"><a href="/jp/story/">国東物語</a> ― 史料でたどる国東1300年</p>
+    <p class="series-line"><a href="/jp/story/">国東界隈 千三百年のものがたり</a></p>
     <h1>{post.frontmatter.title}</h1>
 
     <article>
       <Content />
     </article>
 
-    <StoryFeedback pageTitle={post.frontmatter.title} />
+    <StoryFeedback pageTitle={`千三百年のものがたり: ${post.frontmatter.title}`} />
   </main>
 </Layout>
 

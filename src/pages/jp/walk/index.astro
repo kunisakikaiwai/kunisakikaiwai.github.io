@@ -1,5 +1,6 @@
 ---
-// 「国東を歩く」ランディングページ。
+// 「国東界隈を歩く」ランディングページ。ロングトレイルとコースガイドの二段。
+// コースガイドは「国東界隈 千三百年のものがたり」各章末の「行ってみよう」への入口（GUIDES）。
 // 項目を増やすときは ITEMS に { href, label, lead, icon } を追加する
 // （icon は src/images/ 配下の画像を import して渡す）。
 import Layout from "../../../layouts/Layout.astro";
@@ -14,10 +15,23 @@ const ITEMS = [
         icon: longTrailIcon,
     },
 ];
+
+const GUIDES = [
+    { area: "宇佐", href: "/jp/story/01-takusen/#omoto", label: "御許山", lead: "宇佐神宮の神域、奥宮のある山。" },
+    { area: "宇佐", href: "/jp/story/08-bunri/#mirokuji", label: "弥勒寺跡", lead: "宇佐神宮の杜に残る大寺院の跡。" },
+    { area: "田染", href: "/jp/story/04-shoen/#tashibu", label: "田染荘", lead: "今も歩ける荘園。集落と水路と田の風景。" },
+    { area: "田染", href: "/jp/story/04-shoen/#kumano", label: "熊野磨崖仏", lead: "岩壁に立つ不動明王と大日如来。" },
+    { area: "田染", href: "/jp/story/04-shoen/#fukiji", label: "富貴寺大堂と県立歴史博物館", lead: "平安の阿弥陀堂と、その原寸大の復元。" },
+    { area: "田染", href: "/jp/story/05-ninmon/#saieizan", label: "西叡山高山寺", lead: "天台の祈りを伝える、田染盆地の西の山。" },
+    { area: "両子", href: "/jp/story/07-edo/#futagoji", label: "両子寺", lead: "江戸の六郷山の中心。石の仁王像と、岩屋を抱く奥の院。" },
+    { area: "長岩屋", href: "/jp/story/07-edo/#tennenji", label: "天念寺と長岩屋の谷", lead: "修正鬼会の講堂、川中不動、無明橋。" },
+    { area: "国見", href: "/jp/story/06-tensho/#sentoji", label: "旧千燈寺跡", lead: "草に還った大伽藍と五輪塔群。アクセスマップつき。" },
+    { area: "半島各地", href: "/jp/story/00-intro/#stone", label: "国東の石の風景", lead: "岩屋、耶馬、仁王像、国東塔など、石の見どころ八つ。" },
+];
 ---
 
-<Layout title="国東を歩く" lang="jp">
-    <h2>国東を歩く</h2>
+<Layout title="国東界隈を歩く | 国東界隈" lang="jp">
+    <h2>国東界隈を歩く</h2>
 
     <div class="walk-intro">
         <p>
@@ -33,14 +47,14 @@ const ITEMS = [
             <a href="/jp/walk/long-trail/">国東半島峯道ロングトレイル</a>。
             修行の道が、歩く人みんなに開かれた道になりました。
             千年のあいだに峯入りがどう姿を変えてきたのかは、
-            <a href="/jp/rabithole/05-mineiri/">ねほりはほり5回「嶺入りの変遷」</a>で掘っています。
+            <a href="/jp/story/07-edo/">国東界隈 千三百年のものがたり 七章</a>で触れています。
         </p>
         <p>
-            このページには、そうやって「歩いて感じる国東」への入口を集めていきます。
-            いまはロングトレイル1本ですが、半日で歩けるような短い道も、少しずつ増やしていく予定です。
+            このページには、そうやって「歩いて感じる国東」への入口を集めています。
         </p>
     </div>
 
+    <h3>ロングトレイル</h3>
     <ul class="walk-list">
         {
             ITEMS.map(({ href, label, lead, icon }) => (
@@ -59,6 +73,21 @@ const ITEMS = [
                         </a>
                         <p class="walk-lead">{lead}</p>
                     </div>
+                </li>
+            ))
+        }
+    </ul>
+
+    <h3 id="guide">コースガイド</h3>
+    <p>
+        <a href="/jp/story/">国東界隈 千三百年のものがたり</a>の舞台になった場所の案内です。それぞれの章の終わりの「行ってみよう」へつながります。
+    </p>
+    <ul class="guide-list">
+        {
+            GUIDES.map(({ area, href, label, lead }) => (
+                <li>
+                    <span class="guide-area">{area}</span>
+                    <span><a href={href}>{label}</a><span class="guide-lead">{lead}</span></span>
                 </li>
             ))
         }
@@ -108,10 +137,26 @@ const ITEMS = [
         color: var(--accent-ink);
     }
 
+    .guide-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .guide-list li {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 0.9rem;
+    }
+
+    .guide-area {
+        flex: 0 0 5em;
+    }
+
+    .guide-lead {
+        display: block;
+    }
+
     .walk-lead {
         margin: 0.4rem 0 0;
-        font-size: 0.95rem;
-        color: var(--muted);
-        line-height: 1.6;
     }
 </style>

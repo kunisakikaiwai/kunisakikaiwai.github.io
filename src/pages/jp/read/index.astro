@@ -1,0 +1,83 @@
+---
+// 「国東界隈を読む」: 千年のものがたりの目次と、文庫・選書の紹介を一頁にまとめた入口。
+// 本を足すときは src/data/books.ts に一項目足すだけでよい。
+import Layout from '../../../layouts/Layout.astro';
+import StoryFeedback from '../../../components/StoryFeedback.astro';
+import { books } from '../../../data/books';
+
+const chapters = Object.values(
+  import.meta.glob('../../../content/jp/story/*.mdx', { eager: true })
+)
+  .filter((post: any) => post.frontmatter?.slug)
+  .sort((a: any, b: any) => (a.frontmatter.order ?? 999) - (b.frontmatter.order ?? 999));
+
+const groups = [
+  { id: 'bunko', name: '国東界隈文庫', note: '読みものとして、国東の歴史と人々に出会うシリーズです。半島の千三百年を一つの流れでたどる小史と、その時代を生きた名もない人々を描く小説集。国東をはじめて知る方は、こちらからどうぞ。' },
+  { id: 'sensho', name: '国東界隈選書', note: '古い記録を原文から訳し、一つの主題を掘り下げるシリーズです。最初の三冊は、宇佐の八幡の神の話を集めた鎌倉時代の書物『八幡宇佐宮御託宣集』を、神、神の言葉を取り次いだ人々、書き残した僧の三つの面から読みます。' },
+];
+---
+
+<Layout
+  title="国東界隈を読む | 国東界隈"
+  description="国東半島の神と仏と人々の歴史をたどる「国東界隈 千三百年のものがたり」全文と、国東界隈文庫・国東界隈選書の紹介。"
+>
+  <main>
+    <h2>国東界隈を読む</h2>
+
+    <section>
+      <h3><a href="/jp/story/">国東界隈 千三百年のものがたり</a></h3>
+      <p>国東の神と仏、そして人々が歩んできた歴史をたどる読みものです。このサイトで全文をお読みいただけます。</p>
+      <ul class="toc">
+        {chapters.map((post: any) => (
+          <li><a href={`/jp/story/${post.frontmatter.slug}/`}>{post.frontmatter.title}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="books">
+      <p>
+        以下は、国東界隈が出版している本です。紙の本（ペーパーバック）と Kindle 版を、Amazon で扱っています。
+        感想やお気づきの点は、それぞれの本のページの下から、管理人に直接届きます。
+      </p>
+
+      {groups.map((g) => (
+        <section id={g.id}>
+          <h3>{g.name}</h3>
+          <p class="note">{g.note}</p>
+          <ul class="book-list">
+            {books.filter((b) => b.series.startsWith(g.name)).map((b) => (
+              <li>
+                <a href={`/jp/books/${b.slug}/`}><img src={b.cover} alt={`${b.title} ${b.subtitle ?? ''}の表紙`} loading="lazy" /></a>
+                <div>
+                  <p class="series">{b.series}</p>
+                  <h4><a href={`/jp/books/${b.slug}/`}>{b.title}</a></h4>
+                  {b.subtitle && <p class="sub">{b.subtitle}</p>}
+                  <div class="lead">{b.lead.map((l) => <p>{l}</p>)}</div>
+                  <p class="intro">{b.intro}</p>
+                  <p class="status">{b.status}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </section>
+
+    <StoryFeedback pageTitle="国東界隈を読む" />
+  </main>
+</Layout>
+
+<style>
+  .toc { list-style: none; padding-left: 0; }
+  #books { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .note { font-size: 0.95em; }
+  .book-list { list-style: none; padding: 0; }
+  .book-list li { display: flex; gap: 1.2rem; align-items: flex-start; margin-bottom: 2rem; }
+  .book-list li > a { flex: 0 0 120px; }
+  .book-list img { display: block; width: 120px; height: auto; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+  .book-list h4 { margin: 0.1rem 0; font-size: 1.25em; }
+  .series, .sub, .status { margin: 0.1rem 0; font-size: 0.9em; }
+  .lead { margin: 0.6rem 0; font-family: serif; }
+  .lead p { margin: 0.1rem 0; }
+  .intro { margin: 0.6rem 0; }
+</style>

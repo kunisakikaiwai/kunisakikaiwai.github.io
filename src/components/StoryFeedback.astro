@@ -1,7 +1,8 @@
 ---
 // 「いいね」とコメント送信欄（日英対応）。
 // どちらも FormSubmit.co 経由で kunisakikaiwai@gmail.com へメール送信される。
-// コメントはページには表示されない。
+// コメントはページには自動表示されない。日本語版には「サイトに掲載しても良い」のチェックがあり、
+// 結果はメールの「サイト掲載」欄（可／不可）で届く。
 // 注意: FormSubmit の承認はドメインごと。新しいドメインで公開したら、
 // 最初の送信後に届く Activate メールの承認が必要。
 interface Props {
@@ -25,6 +26,7 @@ const L = lang === 'en' ? {
   summary: 'Send a comment',
   note: 'Comments are not published on this page. They go directly to the site owner.',
   name: 'Your name (optional)',
+  publish: '', // 英語版は据え置き（空ならチェック欄を出さない）
   message: 'Your thoughts, questions, corrections…',
   send: 'Send',
 } : {
@@ -35,7 +37,8 @@ const L = lang === 'en' ? {
   sent: '送信しました。ありがとうございます！',
   fail: '送信できませんでした。時間をおいてお試しください。',
   summary: 'ご意見・ご感想を送る',
-  note: 'いただいたコメントはページには公開されません。管理人に直接届きます。',
+  note: 'いただいたコメントは管理人に直接届きます。「サイトに掲載しても良い」にチェックがない限り、公開することはありません。',
+  publish: 'サイトに掲載しても良い',
   name: 'お名前（任意）',
   message: 'ご感想、お気づきの点などをどうぞ',
   send: '送信する',
@@ -59,6 +62,9 @@ const L = lang === 'en' ? {
       <input type="text" name="name" placeholder={L.name} autocomplete="name" />
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" />
       <textarea name="message" rows="4" required placeholder={L.message}></textarea>
+      {L.publish && (
+        <label class="publish"><input type="checkbox" name="publish" value="yes" />{L.publish}</label>
+      )}
       <div class="send-row">
         <button type="submit">{L.send}</button>
         <span id="comment-msg" role="status"></span>
@@ -151,6 +157,9 @@ const L = lang === 'en' ? {
         種別: 'コメント',
         お名前: (fd.get('name') as string) || '（無記名）',
         本文: fd.get('message') as string,
+        ...(form.querySelector('[name="publish"]')
+          ? { サイト掲載: fd.get('publish') ? '可（掲載しても良い）' : '不可（チェックなし）' }
+          : {}),
       });
       form.reset();
       commentMsg.textContent = L.sent;
@@ -228,6 +237,15 @@ const L = lang === 'en' ? {
     border-radius: 6px;
     font: inherit;
     box-sizing: border-box;
+  }
+  .publish {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    width: fit-content;
+    margin-bottom: 0.9rem;
+    font-size: 1rem;
+    cursor: pointer;
   }
   .hp {
     display: none !important;

@@ -1,6 +1,28 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 
+// 交通の情報は 2026年12月に各公式ページで確かめた。変わりやすいので、便数や細かい時刻は載せず公式へ送る。
+const gates = [
+  { name: '大分空港', text: '国東市にあり、半島のいちばん近い玄関口です。国東市の中心部まで車で15〜20分。空港バスが、別府北浜（約50分）、大分駅前（約1時間）、由布院駅前（約55分）のほか、田染・豊後高田・宇佐方面とも結んでいます。西大分とのあいだには、約40分のホーバークラフトもあります。',
+    links: [['空港バス', 'https://www.oita-airport.jp/access/bus.html'], ['ホーバークラフト', 'https://hoverdrive.jp/ja/']] },
+  { name: 'JR宇佐駅', text: '宇佐・豊後高田側の入口です。特急で別府から約30分、大分から約40分、博多から約1時間30分。大分空港からは、豊後高田経由の空港バス「ノースライナー」で約1時間です。',
+    links: [['宇佐市観光協会のアクセス案内', 'https://www.usa-kanko.jp/pages/4/'], ['ノースライナー', 'https://www.city.bungotakada.oita.jp/soshiki/4/1730.html']] },
+  { name: 'JR杵築駅', text: '半島の南側の入口です。国東市まで車で約40分。大分空港からは、路線バスで約40分、タクシーで約30分。大分・別府行きの空港特急バス「エアライナー」で杵築ICまで約19分、そこからタクシーで約10分という行き方もあります。',
+    links: [['大分空港の鉄道案内', 'https://www.oita-airport.jp/access/jr.html']] },
+  { name: 'フェリー', text: '山口県の徳山港と国見の竹田津港を、スオーナダフェリーが約2時間で結びます。車ごと半島の北側に着ける航路です。伊美港からは、姫島へ渡る船（約20分）も出ています。',
+    links: [['スオーナダフェリー', 'https://www.suonada.co.jp/'], ['姫島フェリー', 'https://www.himeshima.jp/access/']] },
+  { name: '車', text: '別府・大分方面からは、速見ICから大分空港道路（無料）で半島の東側へ。大分空港まで、別府ICから約40分、大分ICから約55分です。宇佐・豊後高田方面へは宇佐ICが入口になります。',
+    links: [['大分空港の車の案内', 'https://www.oita-airport.jp/access/car.html']] },
+];
+const places = [
+  { name: '宇佐神宮', guide: ['御許山・弥勒寺跡', '/jp/walk/#guide'], text: '宇佐駅前から中津方面のバスで「宇佐八幡」下車。大分空港からはノースライナーで約1時間5分、車なら宇佐市まで約1時間です。' },
+  { name: '田染荘・富貴寺', guide: ['田染荘と富貴寺', '/jp/story/04-shoen/#tashibu'], text: 'ノースライナーの「田染中村」「ふき」が最寄りの停留所で、大分空港から約35分。富貴寺へは豊後高田の昭和の町から車で約15分です。' },
+  { name: '熊野磨崖仏', guide: ['熊野磨崖仏', '/jp/story/04-shoen/#kumano'], text: '豊後高田の昭和の町から車で約20分。' },
+  { name: '天念寺・長岩屋', guide: ['天念寺と長岩屋の谷', '/jp/story/07-edo/#tennenji'], text: '豊後高田の昭和の町から車で約15分。' },
+  { name: '両子寺', guide: ['両子寺', '/jp/story/07-edo/#futagoji'], text: '大分空港から車で約30分。半島の真ん中、両子山の中腹にあります。' },
+  { name: '旧千燈寺跡・五辻不動', guide: ['旧千燈寺跡', '/jp/story/06-tensho/#sentoji'], text: '大分空港から車で約1時間。五辻不動へは、そこから歩いて片道約1時間です。鎖を伝う岩場もある険しい道なので、足ごしらえをしてお出かけください。' },
+];
+
 // 宿の一覧。項目を増やすときはここに追加するだけでよい。
 const stays = [
   {
@@ -14,22 +36,92 @@ const stays = [
 ];
 ---
 
-<Layout title="国東に泊まる | 国東界隈">
+<Layout title="国東界隈を訪れる | 国東界隈" description="国東界隈へのアクセス、宇佐神宮・田染・両子寺・旧千燈寺跡への行き方、半島の中の移動、宿の紹介。">
   <main>
-    <h2>国東に泊まる</h2>
+    <h2>国東界隈を訪れる</h2>
+
+    <p>
+      国東界隈への入口と、主な場所への行き方、そして泊まるところの案内です。
+      所要時間は目安です。便や料金は変わることがあるので、お出かけの前に各公式ページでお確かめください（2026年12月現在）。
+    </p>
+
+    <h3 id="access">界隈の入口</h3>
+    <dl class="info">
+      {gates.map((g) => (
+        <div>
+          <dt>{g.name}</dt>
+          <dd>
+            {g.text}
+            <span class="links">{g.links.map(([label, href]) => <a href={href} target="_blank" rel="noopener">{label}</a>)}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <h3 id="places">主な場所への行き方</h3>
+    <dl class="info">
+      {places.map((p) => (
+        <div>
+          <dt>{p.name}</dt>
+          <dd>
+            {p.text}
+            {p.guide && <span class="links"><a href={p.guide[1]}>国東を読む：{p.guide[0]}</a></span>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <h3 id="move">半島の中の移動</h3>
+    <h4>車がいちばん便利です</h4>
+    <p>
+      国東市には鉄道の駅がなく、路線バスの本数も限られています。寺や史跡は谷ごとに散らばっているので、いくつか回るなら車をおすすめします。
+      <a href="https://www.oita-airport.jp/access/rentacar.html" target="_blank" rel="noopener">大分空港のレンタカー</a>のほか、宇佐駅前にもレンタカーの営業所があります。
+    </p>
+
+    <h4>車がないときは</h4>
+    <ul>
+      <li>
+        <strong>定期観光バス「国東半島史跡めぐり」</strong>（土・日・祝日）：
+        宇佐神宮、富貴寺、真木大堂、熊野磨崖仏、両子寺などを、ガイドつきで一日で回ります。大分・別府・宇佐駅前などから乗れて、帰りは大分空港で降りることもできます。
+        予約は4日前の10時まで。<a href="https://teppan-oita.jp/tour/teikan_kunisaki2/" target="_blank" rel="noopener">予約と詳細</a>
+      </li>
+      <li>
+        <strong>豊後高田市の市民乗合タクシー</strong>（月〜土曜、祝日・年末年始は運休）：
+        一回200円。田染、都甲、真玉、香々地などの地域を走り、市外の人も乗れます。<a href="https://www.city.bungotakada.oita.jp/soshiki/5/1729.html" target="_blank" rel="noopener">時刻表と路線</a>
+      </li>
+      <li>
+        <strong>国東市の「おでかけ号」</strong>：
+        路線バスの通らない谷と町の中心部を結ぶコミュニティバスです。一回100円で、事前の手続きなしに誰でも乗れます。ただし、各路線とも週に一日だけの運行です。<a href="https://www.city.kunisaki.oita.jp/soshiki/kikaku/com-bus.html" target="_blank" rel="noopener">路線と曜日</a>
+      </li>
+    </ul>
+
+    <h3 id="stay">界隈に泊まる</h3>
 
     <ul class="stay-list">
       {stays.map((stay) => (
         <li>
-          <h3><a href={stay.url}>{stay.name}</a></h3>
+          <h4><a href={stay.url}>{stay.name}</a></h4>
           <p>{stay.description}</p>
+          <p><a href={stay.url}>{stay.name}のサイトへ ▶</a></p>
         </li>
       ))}
     </ul>
+
+    <h4>掲載施設を募集しています</h4>
+    <p>
+      このページに掲載を希望される、国東の宿泊施設を募集しています。
+      <a href="/jp/about/#contact">サイト案内の「ご意見・ご感想を送る」</a>から、施設名とご連絡先を添えてお知らせください。
+    </p>
   </main>
 </Layout>
 
 <style>
+  .info > div { margin-bottom: 1.2rem; }
+  .info dt { font-weight: bold; }
+  .info dd { margin: 0.2rem 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+  li { margin-bottom: 0.6rem; }
+
   .stay-list {
     list-style: none;
     padding: 0;
@@ -39,7 +131,7 @@ const stays = [
     margin-bottom: 2rem;
   }
 
-  .stay-list h3 {
+  .stay-list h4 {
     margin-bottom: 0.4rem;
   }
 </style>

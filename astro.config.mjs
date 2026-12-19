@@ -27,6 +27,7 @@ const excludedFromSitemap = [
 // （履歴が無い環境や未コミットのファイルではファイルの更新日時にフォールバック）。
 
 const lastModified = (file) => {
+  if (!fs.existsSync(file)) return undefined; // 片方の言語にしか無いページ
   // git にはリポジトリ相対のパスを渡す（絶対パスは Dropbox 等のパス解決違いで
   // "outside repository" と怒られることがある）
   const git = spawnSync('git', ['log', '-1', '--format=%cI', '--', path.relative(root, file)], {
@@ -94,6 +95,8 @@ const buildLastmodMap = () => {
 
   // 残りの固定ページ（一覧ページなど）はページファイルそのもの
   const plain = {
+    [`${SITE}/jp/read/`]: 'src/pages/jp/read/index.astro',
+    [`${SITE}/jp/about/`]: 'src/pages/jp/about/index.astro',
     [`${SITE}/jp/story/`]: 'src/pages/jp/story/index.astro',
     [`${SITE}/en/story/`]: 'src/pages/en/story/index.astro',
     [`${SITE}/jp/walk/`]: 'src/pages/jp/walk/index.astro',
@@ -111,8 +114,34 @@ const buildLastmodMap = () => {
 
 const lastmodByUrl = buildLastmodMap();
 
+// --- 旧URLの転送（2026-12 の構成変更） -----------------------------------
+// 国東物語（全11章）→ 国東千年のものがたり。対応は KunisakiBooks/サイト/ の対応表による。
+// ねほりはほり・国東愛を試す・国東とつながるは日本語版から削除した。
+const redirects = {
+  '/jp/story/01-volcano': '/jp/story/00-intro/',
+  '/jp/story/02-accros-sea': '/jp/story/01-takusen/',
+  '/jp/story/03-yamato': '/jp/story/02-hachiman/',
+  '/jp/story/05-anotherBudism': '/jp/story/03-shinbutsu/',
+  '/jp/story/06-shinbutsu': '/jp/story/03-shinbutsu/',
+  '/jp/story/07-rokugo': '/jp/story/05-ninmon/',
+  '/jp/story/08-rokugo-peak': '/jp/story/05-ninmon/',
+  '/jp/story/09-rokugo-collapse': '/jp/story/06-tensho/',
+  '/jp/story/10-after-fes': '/jp/story/07-edo/',
+  '/jp/story/11-revive': '/jp/story/08-bunri/',
+  '/jp/rabithole/01-top': '/jp/read/',
+  '/jp/rabithole/01-rokugomanzan': '/jp/story/05-ninmon/',
+  '/jp/rabithole/02-ninmon': '/jp/story/05-ninmon/',
+  '/jp/rabithole/03-hachiman': '/jp/story/01-takusen/',
+  '/jp/rabithole/04-shinbutsu': '/jp/story/03-shinbutsu/',
+  '/jp/rabithole/05-mineiri': '/jp/story/07-edo/',
+  '/jp/kunisakiology': '/jp/',
+  '/jp/community': '/jp/about/',
+  '/jp/community/blog/kunisaki-journal-start': '/jp/about/',
+};
+
 export default defineConfig({
   site: SITE,
+  redirects,
   integrations: [
     mdx(),
     sitemap({

@@ -1,6 +1,29 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 
+// Checked against the official pages in December 2026. Fares and times change, so details are left to the links.
+// No phone numbers on the English pages (see CLAUDE-kunisakikaiwai.md).
+const gates = [
+  { name: 'Oita Airport', text: 'The closest gateway, on the peninsula itself, 15 to 20 minutes by car from central Kunisaki City. Airport buses run to Beppu (about 50 minutes), Oita Station (about 1 hour) and Yufuin (about 55 minutes), and also to Tashibu, Bungotakada and Usa. A hovercraft crosses to Nishi-Oita in about 40 minutes.',
+    links: [['Airport buses', 'https://oita-airport.j-server.com/LUCOITAAIR/ns/w3/jaen/https://www.oita-airport.jp/access/bus.html'], ['Hovercraft', 'https://hoverdrive.jp/en/']] },
+  { name: 'JR Usa Station', text: 'The way in from the west. By limited express it is about 30 minutes from Beppu, 40 minutes from Oita and 1 hour 30 minutes from Hakata (Fukuoka). The North Liner airport bus links it with Oita Airport in about 1 hour.',
+    links: [['Access to Usa (in Japanese)', 'https://www.usa-kanko.jp/pages/4/']] },
+  { name: 'JR Kitsuki Station', text: 'The way in from the south, about 40 minutes by car from Kunisaki City. From Oita Airport it is about 40 minutes by local bus or 30 minutes by taxi. You can also take the Airliner, the express bus for Beppu and Oita, to Kitsuki IC (about 19 minutes) and a taxi from there (about 10 minutes).',
+    links: [['Trains from Oita Airport', 'https://oita-airport.j-server.com/LUCOITAAIR/ns/w3/jaen/https://www.oita-airport.jp/access/jr.html']] },
+  { name: 'Ferries', text: 'The Suonada Ferry sails between Tokuyama in Yamaguchi and Taketazu, on the north coast of the peninsula, in about 2 hours, and takes cars. From Imi, another ferry crosses to the island of Himeshima in about 20 minutes.',
+    links: [['Suonada Ferry (in Japanese)', 'https://www.suonada.co.jp/'], ['Himeshima Ferry (in Japanese)', 'https://www.himeshima.jp/access/']] },
+  { name: 'By car', text: 'From Beppu or Oita, take the toll-free Oita Airport Road from Hayami IC to the east side of the peninsula. Oita Airport is about 40 minutes from Beppu IC and 55 minutes from Oita IC. For Usa and Bungotakada, use Usa IC.',
+    links: [['Driving to Oita Airport', 'https://oita-airport.j-server.com/LUCOITAAIR/ns/w3/jaen/https://www.oita-airport.jp/access/car.html']] },
+];
+const places = [
+  { name: 'Usa Jingu', guide: ['Mount Omoto', '/en/story/01-takusen/#omoto'], text: 'From Usa Station, take a bus toward Nakatsu and get off at Usa Hachiman. The North Liner from Oita Airport takes about 1 hour 5 minutes.' },
+  { name: 'Tashibu-no-Shō and Fuki-ji', guide: ['Tashibu-no-Shō', '/en/story/04-shoen/#tashibu'], text: 'The nearest North Liner stops are Tashibu Nakamura and Fuki, about 35 minutes from Oita Airport. Fuki-ji is about 15 minutes by car from Showa-no-machi in Bungotakada.' },
+  { name: 'Kumano Magaibutsu', guide: ['Kumano Magaibutsu', '/en/story/04-shoen/#kumano'], text: 'About 20 minutes by car from Showa-no-machi in Bungotakada.' },
+  { name: 'Tennen-ji and Nagaiwaya', guide: ['Tennen-ji and Nagaiwaya', '/en/story/07-edo/#tennenji'], text: 'About 15 minutes by car from Showa-no-machi in Bungotakada.' },
+  { name: 'Futago-ji', guide: ['Futago-ji', '/en/story/07-edo/#futagoji'], text: 'About 30 minutes by car from Oita Airport, on the slopes of Mount Futago at the center of the peninsula.' },
+  { name: 'Old Sento-ji and Itsutsuji Fudō', guide: ['Old Sento-ji', '/en/story/06-tensho/#sentoji'], text: 'About 1 hour by car from Oita Airport. Itsutsuji Fudō is a steep climb of about an hour from the ruins, or about ten minutes on foot from the pass above. Both paths are rocky, so wear proper shoes.' },
+];
+
 // List of places to stay. To add more, just append entries here.
 const stays = [
   {
@@ -15,22 +38,93 @@ const stays = [
 ];
 ---
 
-<Layout title="Stay in Kunisaki | Kunisaki Kaiwai" lang="en">
+<Layout title="Visit Kunisaki | Kunisaki Kaiwai" lang="en" description="Getting to the Kunisaki Peninsula, reaching Usa Jingu, Tashibu, Futago-ji and Old Sento-ji, getting around without a car, and where to stay.">
   <main>
-    <h2>Stay in Kunisaki</h2>
+    <h2>Visit Kunisaki</h2>
+
+    <p>
+      How to get here, how to reach the main sites, and where to stay.
+      Times are approximate and services change, so please check the official pages before you travel (as of December 2026).
+    </p>
+
+    <h3 id="access">Getting here</h3>
+    <dl class="info">
+      {gates.map((g) => (
+        <div>
+          <dt>{g.name}</dt>
+          <dd>
+            {g.text}
+            <span class="links">{g.links.map(([label, href]) => <a href={href} target="_blank" rel="noopener">{label}</a>)}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <h3 id="places">Reaching the main sites</h3>
+    <dl class="info">
+      {places.map((p) => (
+        <div>
+          <dt>{p.name}</dt>
+          <dd>
+            {p.text}
+            {p.guide && <span class="links"><a href={p.guide[1]}>Read about {p.guide[0]}</a></span>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <h3 id="move">Getting around</h3>
+    <h4>A car is easiest</h4>
+    <p>
+      Kunisaki City has no railway station, and local buses are few. The temples and historic sites are scattered from valley to valley,
+      so if you want to see several, we recommend a car. You can rent one at
+      <a href="https://oita-airport.j-server.com/LUCOITAAIR/ns/w3/jaen/https://www.oita-airport.jp/access/rentacar.html" target="_blank" rel="noopener">Oita Airport</a> or near Usa Station.
+    </p>
+
+    <h4>Without a car</h4>
+    <ul class="ways">
+      <li>
+        <strong>Sightseeing bus</strong> (Saturdays, Sundays and public holidays):
+        a one-day guided tour of Usa Jingu, Fuki-ji, the Kumano Magaibutsu, Futago-ji and more. Board in Oita, Beppu or at Usa Station; you can get off at Oita Airport at the end.
+        Book by 10:00 a.m. four days ahead. <a href="https://teppan-oita.jp/tour/teikan_kunisaki2/" target="_blank" rel="noopener">Details and booking (in Japanese)</a>
+      </li>
+      <li>
+        <strong>Bungotakada shared taxis</strong> (Monday to Saturday, except public holidays and the New Year break):
+        200 yen a ride, open to visitors, serving Tashibu and other valleys on the west side.
+        <a href="https://www.city.bungotakada.oita.jp/soshiki/5/1729.html" target="_blank" rel="noopener">Routes and times (in Japanese)</a>
+      </li>
+      <li>
+        <strong>Kunisaki City community buses</strong> (Odekake-go):
+        100 yen a ride, open to anyone, no sign-up needed. Each route runs only one day a week.
+        <a href="https://www.city.kunisaki.oita.jp/soshiki/kikaku/com-bus.html" target="_blank" rel="noopener">Routes and days (in Japanese)</a>
+      </li>
+    </ul>
+
+    <h3 id="stay">Where to stay</h3>
 
     <ul class="stay-list">
       {stays.map((stay) => (
         <li>
-          <h3><a href={stay.url}>{stay.name}</a></h3>
+          <h4><a href={stay.url}>{stay.name}</a></h4>
           <p>{stay.description}</p>
         </li>
       ))}
     </ul>
+
+    <h4>Run a place to stay?</h4>
+    <p>
+      If you run accommodation in Kunisaki and would like to be listed here, please <a href="/en/about/#contact">get in touch</a>.
+    </p>
   </main>
 </Layout>
 
 <style>
+  .info > div { margin-bottom: 1.2rem; }
+  .info dt { font-weight: bold; }
+  .info dd { margin: 0.2rem 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+  .ways li { margin-bottom: 0.6rem; }
+
   .stay-list {
     list-style: none;
     padding: 0;
@@ -40,7 +134,7 @@ const stays = [
     margin-bottom: 2rem;
   }
 
-  .stay-list h3 {
+  .stay-list h4 {
     margin-bottom: 0.4rem;
   }
 </style>

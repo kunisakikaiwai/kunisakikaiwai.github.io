@@ -11,13 +11,12 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 
 // sitemap から外す URL。
 // - '/' は /jp/ への転送ページ（Astro が noindex 付きで生成する）
-// - feel / en の walk は準備中ページ（中身が無く、Google にソフト404・重複と判定される）
+// - feel は準備中ページ（中身が無く、Google にソフト404・重複と判定される）
 // 公開したら、その URL をこのリストから消すだけでよい。
 const excludedFromSitemap = [
   `${SITE}/`,
   `${SITE}/jp/feel/`,
   `${SITE}/en/feel/`,
-  `${SITE}/en/walk/`,
 ];
 
 // --- lastmod（最終更新日）の算出 ---------------------------------------
@@ -98,6 +97,9 @@ const buildLastmodMap = () => {
     [`${SITE}/jp/read/`]: 'src/pages/jp/read/index.astro',
     [`${SITE}/jp/about/`]: 'src/pages/jp/about/index.astro',
     [`${SITE}/jp/story/`]: 'src/pages/jp/story/index.astro',
+    [`${SITE}/en/read/`]: 'src/pages/en/read/index.astro',
+    [`${SITE}/en/about/`]: 'src/pages/en/about/index.astro',
+    [`${SITE}/en/walk/`]: 'src/pages/en/walk/index.astro',
     [`${SITE}/en/story/`]: 'src/pages/en/story/index.astro',
     [`${SITE}/jp/walk/`]: 'src/pages/jp/walk/index.astro',
     [`${SITE}/jp/walk/long-trail/`]: 'src/pages/jp/walk/long-trail.astro',
@@ -137,6 +139,24 @@ const redirects = {
   '/jp/kunisakiology': '/jp/',
   '/jp/community': '/jp/about/',
   '/jp/community/blog/kunisaki-journal-start': '/jp/about/',
+  // The Kunisaki Chronicle も日本語版と同じ章立て・slug にした（04-shoen は同じ URL のまま）
+  '/en/story/01-volcano': '/en/story/00-intro/',
+  '/en/story/02-across-sea': '/en/story/01-takusen/',
+  '/en/story/03-yamato': '/en/story/02-hachiman/',
+  '/en/story/05-anotherBuddhism': '/en/story/03-shinbutsu/',
+  '/en/story/06-shinbutsu': '/en/story/03-shinbutsu/',
+  '/en/story/07-rokugoStarted': '/en/story/05-ninmon/',
+  '/en/story/08-rokugo-peak': '/en/story/05-ninmon/',
+  '/en/story/09-rokugo-collapse': '/en/story/06-tensho/',
+  '/en/story/10-after-fire': '/en/story/07-edo/',
+  '/en/story/11-revive': '/en/story/08-bunri/',
+  // Down the Rabbit Hole も日本語版と同じく削除した（原稿は git の履歴にある）
+  '/en/rabithole/01-top': '/en/read/',
+  '/en/rabithole/01-rokugomanzan': '/en/story/05-ninmon/',
+  '/en/rabithole/02-ninmon': '/en/story/05-ninmon/',
+  '/en/rabithole/03-hachiman': '/en/story/01-takusen/',
+  '/en/rabithole/04-shinbutsu': '/en/story/03-shinbutsu/',
+  '/en/rabithole/05-mineiri': '/en/story/07-edo/',
 };
 
 export default defineConfig({

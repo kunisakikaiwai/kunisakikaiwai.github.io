@@ -1,5 +1,142 @@
 ---
-import Preparing from "../../../components/Preparing.astro";
+// "Walk Kunisaki": the long trail, and the "Worth a Visit" places from the Chronicle.
+// Chronicle anchors are the same ids as in the Japanese version.
+import Layout from "../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import longTrailIcon from "../../../images/PlacesToGo/LongTrail_Overview.png";
+
+const GUIDES = [
+    { area: "Usa", href: "/en/story/01-takusen/#omoto", label: "Mount Omoto", lead: "The sacred mountain behind Usa Jingu." },
+    { area: "Usa", href: "/en/story/02-hachiman/#hyakutai", label: "Hyakutai Shrine", lead: "A small shrine for the people the god defeated." },
+    { area: "Usa", href: "/en/story/08-bunri/#mirokuji", label: "Miroku-ji", lead: "The remains of a great temple in the shrine forest of Usa Jingu." },
+    { area: "Tashibu", href: "/en/story/04-shoen/#tashibu", label: "Tashibu-no-Shō", lead: "A medieval estate you can still walk." },
+    { area: "Tashibu", href: "/en/story/04-shoen/#kumano", label: "Kumano Magaibutsu", lead: "Giant buddhas carved into a rock face." },
+    { area: "Tashibu", href: "/en/story/04-shoen/#fukiji", label: "Fuki-ji and the Museum of History", lead: "The oldest wooden building in Kyushu, and its colors restored at full size." },
+    { area: "Tashibu", href: "/en/story/05-ninmon/#saieizan", label: "Mount Saiei and Kōzan-ji", lead: "The “Western Hiei,” looking down on the valley." },
+    { area: "Futago", href: "/en/story/07-edo/#futagoji", label: "Futago-ji", lead: "Stone guardians, and a cliffside hall where gods and buddhas stand together." },
+    { area: "Nagaiwaya", href: "/en/story/07-edo/#tennenji", label: "Tennen-ji and Nagaiwaya", lead: "The valley of the demon festival and the mountain ascetics." },
+    { area: "Kunimi", href: "/en/story/06-tensho/#sentoji", label: "Old Sento-ji", lead: "A great temple returned to grass, and its field of stone pagodas. With an access map." },
+    { area: "Kunimi", href: "/en/story/06-tensho/#itsutsuji", label: "Itsutsuji Fudō", lead: "A cliffside cave sanctuary, and an Antony Gormley looking out to sea." },
+    { area: "All over", href: "/en/story/00-intro/#stone", label: "The stones of Kunisaki", lead: "Eight kinds of stone to look for as you walk." },
+];
 ---
 
-<Preparing title="Walk Kunisaki" lang="en" />
+<Layout
+    title="Walk Kunisaki | Kunisaki Kaiwai"
+    lang="en"
+    description="Walking the Kunisaki Peninsula: the Minemichi Long Trail, based on the mountain monks' old route, and a guide to the places in the Kunisaki Chronicle."
+>
+    <h2>Walk Kunisaki</h2>
+
+    <div class="walk-intro">
+        <p>On the Kunisaki Peninsula, walking was itself a form of faith.</p>
+        <p>
+            The monks of the mountain temples went from peak to peak and cave to cave, linking the holy places of the whole peninsula in one long walk.
+            They called it <strong>mine-iri</strong>, “entering the peaks.” Changing shape along the way, it has come down to the present day.
+            <a href="/en/story/07-edo/">Chapter 7 of the Chronicle</a> tells more of the story.
+        </p>
+    </div>
+
+    <h3 id="trail">The long trail</h3>
+    <ul class="walk-list">
+        <li>
+            <a href="https://kunisakihantou-trail.com/" target="_blank" rel="noopener" class="walk-icon-link">
+                <Image src={longTrailIcon} alt="" width={280} class="walk-icon" />
+            </a>
+            <div class="walk-text">
+                <a href="https://kunisakihantou-trail.com/" target="_blank" rel="noopener" class="walk-title">Kunisaki Peninsula Minemichi Long Trail (official site, in Japanese)</a>
+                <p class="walk-lead">
+                    The monks’ route, reworked so that anyone can walk it. Ten courses of roughly 9 to 16 km each
+                    cross the peninsula from the Kumano Magaibutsu to Futago-ji. Some have steep, rocky sections, so wear proper shoes
+                    and check the official site for conditions before you set out.
+                </p>
+                <p class="walk-lead">
+                    Our <a href="/jp/walk/long-trail/">course-by-course page</a> has maps of all ten. It is in Japanese.
+                </p>
+            </div>
+        </li>
+    </ul>
+
+    <h3 id="guide">Places to visit</h3>
+    <p>
+        Where the <a href="/en/story/">Chronicle</a> took place.
+        Each link goes to the “Worth a Visit” section at the end of a chapter.
+    </p>
+    <ul class="guide-list">
+        {
+            GUIDES.map(({ area, href, label, lead }) => (
+                <li>
+                    <span class="guide-area">{area}</span>
+                    <span><a href={href}>{label}</a><span class="guide-lead">{lead}</span></span>
+                </li>
+            ))
+        }
+    </ul>
+</Layout>
+
+<style>
+    .walk-intro p {
+        margin: 0 0 1rem;
+        line-height: 1.9;
+    }
+
+    .walk-intro {
+        margin-bottom: 2.5rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .walk-list {
+        list-style: none;
+        padding: 0;
+        margin: 1.5rem 0;
+    }
+
+    .walk-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .walk-icon-link {
+        flex-shrink: 0;
+    }
+
+    .walk-icon {
+        width: 140px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+    }
+
+    .walk-title {
+        display: block;
+        text-decoration: underline;
+        color: var(--accent-ink);
+    }
+
+    .guide-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .guide-list li {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 0.9rem;
+    }
+
+    .guide-area {
+        flex: 0 0 7em;
+    }
+
+    .guide-lead {
+        display: block;
+    }
+
+    .walk-lead {
+        margin: 0.4rem 0 0;
+    }
+</style>

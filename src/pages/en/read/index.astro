@@ -1,0 +1,52 @@
+---
+// "Read Kunisaki": one landing page for the Chronicle, the Stories and the books.
+import Layout from '../../../layouts/Layout.astro';
+import StoryFeedback from '../../../components/StoryFeedback.astro';
+
+const byOrder = (modules: Record<string, any>) =>
+  Object.values(modules)
+    .filter((post: any) => post.frontmatter?.slug)
+    .sort((a: any, b: any) => (a.frontmatter.order ?? 999) - (b.frontmatter.order ?? 999));
+
+const chapters = byOrder(import.meta.glob('../../../content/en/story/*.mdx', { eager: true }));
+---
+
+<Layout
+  title="Read Kunisaki | Kunisaki Kaiwai"
+  lang="en"
+  description="The Kunisaki Chronicle, 1,300 years of gods, buddhas and people on Japan's Kunisaki Peninsula."
+>
+  <main>
+    <h2>Read Kunisaki</h2>
+
+    <section id="chronicle">
+      <h3><a href="/en/story/">The Kunisaki Chronicle</a></h3>
+      <p>
+        1,300 years of gods, buddhas and people on one small peninsula: oracles that moved an imperial court,
+        a god who bowed to the Buddha, mountain temples lost and rebuilt, and what is still here today.
+        New to Kunisaki? Start here.
+      </p>
+      <ul class="toc">
+        {chapters.map((post: any) => (
+          <li><a href={`/en/story/${post.frontmatter.slug}/`}>{post.frontmatter.title}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="stories">
+      <h3><a href="/en/tales/">Kunisaki Stories</a></h3>
+      <p>Short fiction set in the same places, one ordinary life per era. The first story is in preparation.</p>
+    </section>
+
+    <section id="books">
+      <h3>Books</h3>
+      <p>We also publish books on Kunisaki. They are in Japanese only: <a href="/jp/read/#books">see the list (in Japanese)</a>.</p>
+    </section>
+
+    <StoryFeedback pageTitle="Read Kunisaki" lang="en" />
+  </main>
+</Layout>
+
+<style>
+  .toc { list-style: none; padding-left: 0; }
+</style>

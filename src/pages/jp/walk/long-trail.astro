@@ -74,7 +74,7 @@ const COURSES = [
 ];
 
 const modules = import.meta.glob(
-    "../../../images/PlacesToGo/LongTrail/*.jpg",
+    "../../../images/PlacesToGo/LongTrail/*.{jpg,jpeg}",
     { eager: true },
 );
 
@@ -90,7 +90,7 @@ const overallFull = overallModule
 const courses = await Promise.all(
     COURSES.map(async (c) => {
         const mod = Object.entries(modules).find(([path]) =>
-            path.includes(`${c.file}.jpg`),
+            path.includes(`${c.file}.jpeg`),
         );
         // img=ページ表示用（幅1400）、full=クリックで開く原寸
         const img = mod

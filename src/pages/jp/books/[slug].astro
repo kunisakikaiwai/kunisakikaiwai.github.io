@@ -2,10 +2,13 @@
 import Layout from '../../../layouts/Layout.astro';
 import StoryFeedback from '../../../components/StoryFeedback.astro';
 import { books } from '../../../data/books';
+import tocData from '../../../data/book-toc.json'; // scripts/update-book-toc.py で作る
+interface TocItem { no: string; title: string; sub?: string; era?: string; intro?: string }
 export function getStaticPaths() {
   return books.map((b) => ({ params: { slug: b.slug }, props: { book: b } }));
 }
 const { book } = Astro.props;
+const toc = (tocData as Record<string, TocItem[]>)[book.slug] ?? [];
 const full = book.subtitle ? `${book.title}　${book.subtitle}` : book.title;
 ---
 
@@ -34,6 +37,23 @@ const full = book.subtitle ? `${book.title}　${book.subtitle}` : book.title;
     </blockquote>
     {book.about.map((p) => <p>{p}</p>)}
 
+    {toc.length > 0 && (
+      <>
+        <h3 id="toc">目次</h3>
+        <ul class="toc">
+          {toc.map((t) => (
+            <li>
+              <span class="no">{t.no}</span>
+              <div>
+                <p class="toc-title"><span class="toc-name">{t.title}</span>{t.sub && <span class="toc-sub">{t.sub}</span>}</p>
+                {(t.era || t.intro) && <p class="toc-intro">{t.era && <span class="era">{t.era}</span>}{t.intro}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+
     <h3>感想・お気づきの点</h3>
     <p>読んでくださった方の感想を、ひとことでもお待ちしています。誤りのご指摘も、次の版で直すためにありがたく受け取ります。下の「ご意見・ご感想を送る」を開いてお書きください。管理人に直接届きます。</p>
     <StoryFeedback pageTitle={`書籍: ${full}`} />
@@ -50,5 +70,14 @@ const full = book.subtitle ? `${book.title}　${book.subtitle}` : book.title;
   .lead p { margin: 0.2rem 0; }
   .buys { display: flex; gap: 0.6rem; flex-wrap: wrap; }
   .buy { display: inline-block; padding: 0.4rem 1rem; border: 1px solid currentColor; border-radius: 4px; }
+  .toc { list-style: none; margin: 1rem 0 2rem; padding: 0; }
+  .toc li { display: flex; gap: 0.8rem; margin: 0 0 0.9rem; }
+  .toc .no { flex-shrink: 0; min-width: 1.2em; }
+  .toc p { margin: 0; }
+  .toc-title { font-weight: bold; }
+  .toc-name { margin-right: 0.8em; }
+  .toc-sub { display: inline-block; font-weight: normal; font-size: 0.95em; }
+  .toc-intro { font-size: 0.92em; margin-top: 0.15rem !important; }
+  .era { margin-right: 0.8em; opacity: 0.75; }
   .pending { font-size: 0.9em; }
 </style>
